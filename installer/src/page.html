@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Motion Garden: a tiny instrument you play by moving it. Your phone makes the sound. Try it here, then install it on a LOLIN S3 Mini Pro from your browser.">
+<title>Motion Garden: play it by moving it</title>
+<!-- Flashing code: Espressif esptool-js and esp-flasher-stub (Apache-2.0), pako (MIT and Zlib), atob-lite (MIT). See licenses.txt. -->
+<style>/*CSS*/</style>
+</head>
+<body>
+<header>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div id="stage">
+    <div id="boardside"><div id="board"></div></div>
+    <div class="phone"><iframe src="try/" title="The phone page, working" allow="autoplay"></iframe></div>
+  </div>
+  <div id="intro">
+    <h1>Motion Garden</h1>
+    <p id="lead">A musical instrument the size of a matchbook. Move the board to shape the note. Your phone makes the sound.</p>
+    <p id="boardsays"></p>
+    <div id="panel"><div aria-live="polite"><h2 id="head"></h2><p id="text"></p></div><div id="act"></div></div>
+  </div>
+</header>
+<main>
+  <section id="roles">
+    <h2>One hand plays, the phone sings</h2>
+    <p>The board has a motion sensor but no speaker. It measures how you move it and sends that to a page in your phone’s browser, and the page makes the sound.</p>
+    <table>
+      <thead><tr><th>What you do</th><th>What you hear on the phone</th></tr></thead>
+      <tbody>
+        <tr><td>Tilt left or right</td><td>The note goes down or up, always in the key you chose</td></tr>
+        <tr><td>Lean forward or back</td><td>The sound gets darker or brighter</td></tr>
+        <tr><td>Turn or shake it</td><td>Vibrato, texture and life</td></tr>
+        <tr><td>Hold the left button</td><td>The note plays for as long as you hold it</td></tr>
+      </tbody>
+    </table>
+    <p>The phone page is also where you choose the voice, key and scale, and save four sounds of your own on the board. There’s no app to install and no internet needed. Without a phone, the board still draws your movement on its screen, but it’s silent.</p>
+  </section>
+  <section id="connect">
+    <h2>Connecting your phone</h2>
+    <ol>
+      <li><b>Join the board’s Wi-Fi.</b> The network is <kbd>Motion-Garden</kbd> and the password is <kbd>motion123</kbd>. If your phone says there’s no internet, stay connected.</li>
+      <li><b>Open the page.</b> Type <kbd>192.168.4.1</kbd> in the phone’s browser.</li>
+      <li><b>Tap Start audio.</b> Turn off Silent Mode on an iPhone. For headphones, pair them with the phone.</li>
+    </ol>
+    <p>Up to four phones or computers can join. Everyone uses the same password, so treat it as an open instrument, not a private one.</p>
+  </section>
+  <section id="voicesec">
+    <h2>Twelve voices</h2>
+    <ul id="voices"></ul>
+  </section>
+  <section id="how">
+    <div><h2>Board buttons</h2><dl>
+      <dt>Left</dt><dd>Hold to play a note.</dd>
+      <dt>Middle</dt><dd>Tap for the next voice. Hold to set the way you’re holding it as the center.</dd>
+      <dt>Right</dt><dd>Tap to lock the note, so you can shape its sound freely. Hold for Gesture mode, where movement alone plays.</dd></dl></div>
+    <div><h2>With a music app</h2>
+      <p>The board also sends MIDI over Bluetooth as <b>Motion Garden MIDI</b>. Your movement arrives as controls 1, 11, 16, 20 and 74, ready to steer a synth you already have. It sends controls, not notes. This part hasn’t been tried with many apps yet.</p></div>
+    <div><h2>Which screen do you have?</h2>
+      <p>These boards come with more than one kind of screen. If yours isn’t recognized, the first start shows test cards. Press any button on the board while the card has <b>no red edge</b>. The wrong ones are black, scrambled or have a thin red edge.</p>
+      <p>To choose again, hold the right button while you plug the board in.</p></div>
+    <div><h2>If the board isn’t found</h2>
+      <p>Try another USB cable, since some only carry power. Close any other program that is talking to the board.</p>
+      <p>Still nothing? Unplug it, hold the left button while you plug it back in, then let go and press Install. After installing this way, unplug it and plug it in again.</p></div>
+  </section>
+  <footer><a href="https://github.com/Nrico/motion-garden">Where to buy the board, how it works and the source code</a></footer>
+</main>
+<script>/*ESPTOOL*/</script>
+<script>/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
